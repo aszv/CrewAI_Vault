@@ -7,9 +7,8 @@ Users often ask AI identical or highly similar questions. Without a shared memor
 Before consuming tokens for a new AI generation, CrewAI Vault intercepts the query to search for existing, high-similarity records within your team's specialized database. This allows you to determine if a validated answer already exists that meets your specific needs.
 
 
-2. The "Expertise Gap" & Verification:
-AI is frequently used to solve problems beyond a user's own domain knowledge. In these cases, the user lacks the expertise to verify if the AI’s response is accurate or hallucinated.
-🌟Solution (with a scenario example):
+3. The "Expertise Gap" & Verification:
+AI is frequently used to solve problems beyond a user's own domain knowledge. In these cases, the user lacks the expertise to verify if the AI’s response is accurate or hallucinated.🌟Solution (with a scenario example):
 Imagine you are facing a critical C++ issue but aren't an expert in the language. If the Vault reveals a stored solution that has been upvoted by one or more C++ specialists you trust, you can implement the code with a level of confidence that a raw AI generation simply cannot provide.
 
 🛠️ Project Structure
@@ -55,19 +54,21 @@ VAULT_API_URL=http://localhost:8000 (or production URL)
 Start the Backend
 Open a terminal and launch the FastAPI server:
 
-Bash
+```bash
 uv run python server/main.py
+```
 Run the Interactive Research Workflow
 In a new terminal, execute the example script to start the hybrid research process:
 
-Bash
+```bash
 uv run python -m examples.run_research
+```
 🚀 Usage Example: A Real-world Scenario
 Below is a demonstration of the Human-in-the-Loop workflow. In this scenario, the user searches for cloud migration strategies and validates the results based on team expertise.
 
 (a) Interactive CLI Interface
 When you run the research task, the Vault first intercepts the query to find existing verified consensus
-
+```text
 === 📚 Vault Search Results (1/1) ===
 [1] (Sim: 0.8045 | 👍1 👎0) Strategy for migrating from local Data Centers to AWS Serverless Architecture
 [2] (Sim: 0.7976 | 👍5 👎0) Step-by-step strategy for migrating from On-Premise Data Centers to AWS Serverless Architecture
@@ -75,6 +76,7 @@ When you run the research task, the Vault first intercepts the query to find exi
 [ID] Preview | [N/P] Paginate | [A] Trigger Agent | [Q] Exit:
 2
 📄 Preview file generated: vault_0501_2046_Stepbystep_stra.md
+```
 (b) Knowledge Preview & Verification
 The system generates a local Markdown file (vault_*.md) for you to review the content and its "Expertise Metadata":
 
